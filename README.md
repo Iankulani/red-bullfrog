@@ -40,6 +40,10 @@ cd red-bullfrog
 python3 red-bullfrog.py
 ```
 
+# Requirements
+
+pip install --break-system-packages -r requirements.txt
+
 # Documentation
 
 
