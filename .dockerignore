@@ -1,0 +1,56 @@
+# Git
+.git
+.gitignore
+.gitlab-ci.yml
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmp
+*~
+
+# Testing
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.tox/
+
+# Local data
+.red_bullfrog/
+red_bullfrog_reports/
+red_bullfrog_temp/
+*.db
+*.log
+*.json
+
+# OS
+.DS_Store
+Thumbs.db
+*.bak
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Docs
+README.md
+LICENSE
+docs/

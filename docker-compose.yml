@@ -1,0 +1,43 @@
+# =====================
+# RED-BULLFROG v1.0.0 - Docker Compose
+# =====================
+version: "3.9"
+
+services:
+  red-bullfrog:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: red-bullfrog:latest
+    container_name: red-bullfrog-app
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./red_bullfrog_reports:/app/red_bullfrog_reports
+      - ./red_bullfrog_temp:/app/red_bullfrog_temp
+      - ./.red_bullfrog:/app/.red_bullfrog
+      - /etc/localtime:/etc/localtime:ro
+    environment:
+      - TZ=UTC
+      - PYTHONUNBUFFERED=1
+    networks:
+      - red-bullfrog-net
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import sys; sys.exit(0)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  red-bullfrog-net:
+    driver: bridge
