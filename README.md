@@ -48,3 +48,5 @@ pip install --break-system-packages -r requirements.txt
 
 
 # Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=Iankulani/red-bullfrog&type=Date)](https://star-history.com/#Iankulani/red-bullfrog&Date)
